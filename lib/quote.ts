@@ -190,6 +190,7 @@ export function fieldsFor(
               {
                 name: "Delivery Access",
                 label: "Delivery access",
+                help: "For a home delivery, choose how the receiver will accept the freight. Describe any stairs, narrow doors or parking restrictions under extra handling.",
                 options: [
                   "Loading dock",
                   "Ground level / no dock",
