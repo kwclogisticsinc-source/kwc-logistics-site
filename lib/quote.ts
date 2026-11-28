@@ -215,7 +215,7 @@ export function fieldsFor(
                 name: "Handling",
                 label: "Extra handling or appointments",
                 max: 500,
-                help: "Inside delivery, two-person handling, wrapping, palletizing, placement or packaging removal—tell us what is needed.",
+                help: "List any fixed appointment, receiving hours or check-in instructions, plus any special handling you need.",
               },
               {
                 name: "Temperature Service",
@@ -247,7 +247,7 @@ export function fieldsFor(
         ? "When Would You Like to Start?"
         : "When Do You Need It?",
       description:
-        "Timing is requested here and confirmed with you before booking.",
+        "Share your preferred dates. We’ll confirm available timing and any appointment requirements before booking.",
       fields: [
         {
           name: "Preferred Date",
@@ -295,6 +295,7 @@ export function fieldsFor(
                 name: "Route Schedule",
                 label: "Preferred days or delivery windows",
                 max: 500,
+                help: "List fixed appointments and flexible windows by stop. Include the time zone for any stop outside Ontario.",
               },
             ]
           : []),

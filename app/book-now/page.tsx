@@ -32,7 +32,7 @@ export default function BookNow() {
           <h2 id="booking-steps-title">From Quote to Confirmed Booking</h2>
           <ol className="booking-steps operations-actions">
             <li><h3>Share Shipment Details</h3><p>Send the route, freight size, receiving hours and any liftgate or temperature needs.</p></li>
-            <li><h3>Review the Quote</h3><p>We confirm the equipment, operator, available timing and price.</p></li>
+            <li><h3>Review the Quote</h3><p>We confirm equipment, the operating carrier, available timing and price. Tell us if either stop has a fixed appointment and who will receive the shipment.</p></li>
             <li><h3>Approve the Booking</h3><p>Once you accept the details, we confirm the plan for pickup and delivery.</p></li>
           </ol>
         </section>

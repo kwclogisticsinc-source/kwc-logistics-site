@@ -19,7 +19,7 @@ export default function RegularDeliveries() {
       <div className="wrap contact-layout">
         <aside className="contact-aside">
           <h2>Plan Your Regular Route</h2>
-          <p>Include supplier pickups, store stops, dock or tailgate access, and any returns you need picked up along the way.</p>
+          <p>List supplier pickups and store stops, with receiving hours, fixed appointments and a contact or check-in point at each location. Include dock or tailgate access and any returns to collect.</p>
           <p><Link className="text-link" href="/resources#receiving-access">Check Pickup and Receiving Access</Link></p>
           <p><Link className="text-link" href="/customer-registration">Register Your Business</Link></p>
           <a className="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>
