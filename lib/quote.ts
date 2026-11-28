@@ -295,7 +295,7 @@ export function fieldsFor(
                 name: "Route Schedule",
                 label: "Preferred days or delivery windows",
                 max: 500,
-                help: "List fixed appointments and flexible windows by stop. Include the time zone for any stop outside Ontario.",
+                help: "List fixed appointments and flexible windows by stop. Include the local time zone for each appointment.",
               },
             ]
           : []),
