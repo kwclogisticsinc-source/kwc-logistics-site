@@ -241,7 +241,7 @@ export default async function ServicePage({
             </>
           )}
 
-          <Link href="/contact?service=regular#quote" className="text-link">
+          <Link href="/regular-deliveries#quote" className="text-link">
             Discuss recurring deliveries <Icon name="arrow" />
           </Link>
         </div>
