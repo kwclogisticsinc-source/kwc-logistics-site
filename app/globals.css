@@ -3323,6 +3323,9 @@ ul.freight-grid {
 }
 
 .kwc-services-hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.25em;

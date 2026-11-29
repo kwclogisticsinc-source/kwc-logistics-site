@@ -72,6 +72,7 @@ export default function Services() {
             <div className="button-row">
               <Link href="/book-now#quote-start" className="btn">Get a Freight Quote</Link>
               <Link href="/regular-deliveries#quote" className="kwc-services-hero-link">Plan Recurring Deliveries</Link>
+              <a href="#all-freight-services" className="kwc-services-hero-link">Browse All Services</a>
             </div>
           </div>
           <Image src="/images/business-pickup.webp" alt="A delivery worker collects boxed orders from a business" width={1100} height={733} preload sizes="(max-width: 800px) 94vw, 48vw" />
@@ -102,8 +103,8 @@ export default function Services() {
           <Link className="text-link" href="/industries/medical-supplies">Explore Medical Supply Delivery</Link>
         </div>
       </section>
-      <section className="wrap content-section kwc-services-directory">
-        <h2>All Freight and Logistics Services</h2>
+      <section id="all-freight-services" className="wrap content-section kwc-services-directory" aria-labelledby="all-freight-services-heading">
+        <h2 id="all-freight-services-heading">All Freight and Logistics Services</h2>
         <ul className="july-directory">
           <li><Link className="text-link" href="/services/freight">Freight and Specialized Delivery</Link><p>Explore pallet freight, dedicated capacity and receiving options.</p></li>
           <li><Link className="text-link" href="/services/logistics">Logistics Management</Link><p>Coordinate pickups, recurring distribution and carrier handoffs.</p></li>
