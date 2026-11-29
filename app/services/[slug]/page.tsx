@@ -156,6 +156,10 @@ export default async function ServicePage({
       <>
         <PageIntro eyebrow="Waterloo Region transportation" title={title}><p>{benefit}</p></PageIntro>
         <section className="wrap content-section">
+          <p className="notice">
+            <strong>Who Will Carry Your Freight?</strong>{" "}
+            KWC operates its own fleet within Ontario. For freight beyond Ontario or shipments that need additional capacity, KWC can arrange a qualified carrier partner. We’ll confirm the operating carrier, equipment and availability before you book.
+          </p>
           <div className="button-row">
             <Link className="btn" href={quoteHref}>Get a Freight Quote</Link>
             <Link className="btn secondary" href="/regular-deliveries#quote">Discuss Regular Deliveries</Link>
@@ -168,7 +172,7 @@ export default async function ServicePage({
             <p>{preparation}</p>
             <h2>{question}</h2>
             <p>{answer}</p>
-            <p>We confirm equipment, availability and price before booking.</p>
+            <p>We’ll confirm pricing when we review your quote request.</p>
             <Link className="text-link" href="/services">Explore All Freight Services</Link>
           </div>
         </section>
