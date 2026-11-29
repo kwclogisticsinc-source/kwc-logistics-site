@@ -63,7 +63,14 @@ export default function Home() {
           <p className="kwc-front-contact">24/7 dispatch <a href={contact.phoneHref}>{contact.phone}</a> · <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
         </div>
         <div className="kwc-front-media">
-          <Image src="/images/kwc-straight-truck-building.webp" alt="White Freightliner straight truck parked in front of a loading dock, with a large blue KWC horse decal on the cargo box" fill priority sizes="(max-width: 900px) 100vw, 62vw" className="kwc-front-photo" />
+          <picture>
+            <source
+              media="(max-width: 900px)"
+              srcSet="/images/kwc-straight-truck-building-640.webp 640w, /images/kwc-straight-truck-building-960.webp 960w, /images/kwc-straight-truck-building.webp 1536w"
+              sizes="100vw"
+            />
+            <Image src="/images/kwc-straight-truck-building.webp" alt="White Freightliner straight truck parked in front of a loading dock, with a large blue KWC horse decal on the cargo box" fill unoptimized loading="eager" fetchPriority="high" className="kwc-front-photo" />
+          </picture>
         </div>
       </section>
 
