@@ -61,6 +61,29 @@ const featuredServices = [
   },
 ] as const;
 
+const serviceGroups = ["Freight and Equipment", "Pickup, Delivery and Distribution", "Handling and Freight Coordination"] as const;
+
+const serviceGroupBySlug: Record<(typeof commercialServices)[number][0], (typeof serviceGroups)[number]> = {
+  "ltl-freight": "Freight and Equipment",
+  "full-truckload": "Freight and Equipment",
+  "straight-truck-transportation": "Freight and Equipment",
+  "dedicated-transportation": "Freight and Equipment",
+  "expedited-freight": "Freight and Equipment",
+  "refrigerated-transportation": "Freight and Equipment",
+  "supplier-pickups": "Pickup, Delivery and Distribution",
+  "middle-mile-transportation": "Pickup, Delivery and Distribution",
+  "b2b-final-mile": "Pickup, Delivery and Distribution",
+  "tailgate-delivery": "Pickup, Delivery and Distribution",
+  "retail-grocery-distribution": "Pickup, Delivery and Distribution",
+  "residential-specialized-delivery": "Pickup, Delivery and Distribution",
+  "multi-stop-distribution": "Pickup, Delivery and Distribution",
+  "freight-handling": "Handling and Freight Coordination",
+  "storage-cross-docking": "Handling and Freight Coordination",
+  "reverse-logistics": "Handling and Freight Coordination",
+  "canada-usa-freight": "Handling and Freight Coordination",
+  "commercial-delivery-management": "Handling and Freight Coordination",
+};
+
 export default function Services() {
   return (
     <>
@@ -108,13 +131,20 @@ export default function Services() {
         <ul className="july-directory">
           <li><Link className="text-link" href="/services/freight">Freight and Specialized Delivery</Link><p>Explore pallet freight, dedicated capacity and receiving options.</p></li>
           <li><Link className="text-link" href="/services/logistics">Logistics Management</Link><p>Coordinate pickups, recurring distribution and carrier handoffs.</p></li>
-          {commercialServices.map(([slug, title, summary]) => (
-            <li key={slug}>
-              <Link className="text-link" href={`/services/${slug}`}>{title}</Link>
-              <p>{summary}</p>
-            </li>
-          ))}
         </ul>
+        {serviceGroups.map((group) => (
+          <div key={group} className="kwc-service-directory-group">
+            <h3>{group}</h3>
+            <ul className="july-directory">
+              {commercialServices.filter(([slug]) => serviceGroupBySlug[slug] === group).map(([slug, title, summary]) => (
+                <li key={slug}>
+                  <Link className="text-link" href={`/services/${slug}`}>{title}</Link>
+                  <p>{summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <div className="notice">
           <strong>Ontario fleet. Canada-wide and cross-border brokerage.</strong>{" "}
           Our company-operated fleet serves Ontario exclusively. For moves beyond Ontario

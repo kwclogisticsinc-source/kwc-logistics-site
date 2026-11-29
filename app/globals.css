@@ -3370,6 +3370,10 @@ ul.freight-grid {
   color: #334c66;
 }
 
+.kwc-service-directory-group {
+  margin-block-start: 2rem;
+}
+
 .kwc-services-directory {
   margin-block-start: clamp(2rem, 5vw, 4rem);
 }
