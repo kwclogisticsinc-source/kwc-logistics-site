@@ -115,7 +115,13 @@ export default function Services() {
             {featuredServices.map(({ title, href, image, alt, summary, details }) => (
               <article key={href}>
                 <Link href={href}>
-                  <Image src={image} alt={alt} width={1280} height={720} sizes="(max-width: 580px) 92vw, (max-width: 940px) 46vw, 30vw" />
+                  <picture>
+                    <source
+                      srcSet={`${image.replace(/\.webp$/, "-480.webp")} 480w, ${image.replace(/\.webp$/, "-800.webp")} 800w, ${image} 1280w`}
+                      sizes="(max-width: 580px) 92vw, (max-width: 940px) 46vw, 30vw"
+                    />
+                    <Image src={image} alt={alt} width={1280} height={720} unoptimized />
+                  </picture>
                   <h3>{title}</h3>
                 </Link>
                 <p>{summary}</p>
