@@ -18,7 +18,10 @@ export default function EquipmentPage() {
       <section className="wrap content-section">
         <div className="project-equipment-grid">
           <div className="local-delivery">
-            <Image src="/images/kwc-straight-trucks-dock-1400.webp" alt="Straight trucks at loading docks" fill sizes="(max-width: 720px) 100vw, 55vw" />
+            <picture>
+              <source srcSet="/images/kwc-straight-trucks-dock-640.webp 640w, /images/kwc-straight-trucks-dock-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 55vw" />
+              <Image src="/images/kwc-straight-trucks-dock-1400.webp" alt="Straight trucks at loading docks" fill unoptimized />
+            </picture>
           </div>
           <dl className="project-equipment-list">
             <div><dt>Company-operated 26-foot straight truck</dt><dd>Our company-operated fleet runs exclusively within Ontario. The truck handles dry pallet freight, dedicated routes and commercial final-mile deliveries. Share pallet dimensions, loaded weight and how the truck can reach the receiving area.</dd></div>

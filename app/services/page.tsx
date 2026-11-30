@@ -132,7 +132,10 @@ export default function Services() {
         </div>
       </section>
       <section className="wrap kwc-coverage-photo-band kwc-service-industry" aria-labelledby="medical-delivery-title">
-        <Image src={industryPhotos["medical-supplies"].src} alt={industryPhotos["medical-supplies"].alt} width={1280} height={720} sizes="(max-width: 800px) 92vw, 46vw" />
+        <picture>
+          <source srcSet={servicePhotoSrcSet(industryPhotos["medical-supplies"].src)} sizes="(max-width: 800px) 92vw, 46vw" />
+          <Image src={industryPhotos["medical-supplies"].src} alt={industryPhotos["medical-supplies"].alt} width={1280} height={720} unoptimized />
+        </picture>
         <div>
           <h2 id="medical-delivery-title">Medical Supply Delivery</h2>
           <p>Plan scheduled deliveries of general medical supplies to clinics and other business locations. Share what you’re shipping, who will receive it and any special requirements so we can confirm eligibility and handling before pickup.</p>

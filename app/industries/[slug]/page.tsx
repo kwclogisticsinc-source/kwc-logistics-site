@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { servicePhotoSrcSet } from "@/lib/commercial-services";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/DeliveryUI";
 import { industryPages, industryPhotos } from "@/lib/industry-pages";
@@ -32,7 +33,12 @@ export default async function IndustryPage(props: Props) {
       <PageIntro eyebrow="Ontario business transportation" title={title}><p>{description}</p></PageIntro>
       <section className="wrap content-section">
         <div className={photo ? "article-copy kwc-coverage-photo-band" : "article-copy"}>
-          {photo && <Image src={photo.src} alt={photo.alt} width={1280} height={720} sizes="(max-width: 800px) 92vw, 46vw" />}
+          {photo && (
+            <picture>
+              <source srcSet={servicePhotoSrcSet(photo.src)} sizes="(max-width: 800px) 92vw, 46vw" />
+              <Image src={photo.src} alt={photo.alt} width={1280} height={720} unoptimized />
+            </picture>
+          )}
           <div>
             <h2>What to Include in Your Quote</h2>
             <p>{requirements}</p>
