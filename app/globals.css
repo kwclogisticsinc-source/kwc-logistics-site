@@ -3307,7 +3307,7 @@ ul.freight-grid {
   margin-block: 1.25rem;
 }
 
-.kwc-services-hero-grid > img {
+.kwc-services-hero-grid picture img {
   width: 100%;
   height: auto;
   border-radius: 8px;

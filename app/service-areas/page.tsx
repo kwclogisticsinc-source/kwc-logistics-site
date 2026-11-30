@@ -54,7 +54,14 @@ export default function Coverage() {
           <p>We confirm pickup and delivery timing, equipment and capacity for each shipment or recurring route.</p>
         </section>
         <section className="kwc-coverage-photo-band">
-          <Image src="/images/kwc-waterloo-straight-truck.webp" alt="White KWC straight truck in a freight yard" width={1536} height={1024} sizes="(max-width: 800px) 92vw, 46vw" />
+          <picture>
+            <source
+              media="(max-width: 800px)"
+              srcSet="/images/kwc-waterloo-straight-truck-640.webp 640w, /images/kwc-waterloo-straight-truck-960.webp 960w, /images/kwc-waterloo-straight-truck.webp 1536w"
+              sizes="92vw"
+            />
+            <Image src="/images/kwc-waterloo-straight-truck.webp" alt="White KWC straight truck in a freight yard" width={1536} height={1024} unoptimized />
+          </picture>
           <div>
             <h2>Freight Brokerage Beyond Ontario</h2>
             <p>Ask about partner-arranged freight between Ontario and Québec, including Montréal. We can also review other interprovincial and Canada–U.S. routes. We confirm lane availability and the operating carrier before booking.</p>

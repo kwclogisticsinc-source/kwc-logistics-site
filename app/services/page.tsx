@@ -98,7 +98,14 @@ export default function Services() {
               <a href="#all-freight-services" className="kwc-services-hero-link">Browse All Services</a>
             </div>
           </div>
-          <Image src="/images/business-pickup.webp" alt="A delivery worker collects boxed orders from a business" width={1100} height={733} preload sizes="(max-width: 800px) 94vw, 48vw" />
+          <picture>
+            <source
+              media="(max-width: 800px)"
+              srcSet="/images/business-pickup-640.webp 640w, /images/business-pickup-960.webp 960w, /images/business-pickup.webp 1100w"
+              sizes="94vw"
+            />
+            <Image src="/images/business-pickup.webp" alt="A delivery worker collects boxed orders from a business" width={1100} height={733} unoptimized loading="eager" fetchPriority="high" />
+          </picture>
         </div>
       </section>
       <section className="kwc-services-catalog" aria-labelledby="featured-services-title">
