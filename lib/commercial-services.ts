@@ -42,3 +42,10 @@ export const commercialServicePhotos: Record<string, { src: string; alt: string 
     alt: "A worker moves cartons into a grocery receiving area",
   },
 };
+
+
+// Service photos have checked-in 480px and 800px variants at the same aspect ratio.
+export function servicePhotoSrcSet(src: string) {
+  const base = src.replace(/\.webp$/, "");
+  return `${base}-480.webp 480w, ${base}-800.webp 800w, ${src} 1280w`;
+}

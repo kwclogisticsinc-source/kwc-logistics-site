@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { commercialServicePhotos, commercialServices } from "@/lib/commercial-services";
+import { commercialServicePhotos, commercialServices, servicePhotoSrcSet } from "@/lib/commercial-services";
 import { industryPhotos } from "@/lib/industry-pages";
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/DeliveryUI";
@@ -117,7 +117,7 @@ export default function Services() {
                 <Link href={href}>
                   <picture>
                     <source
-                      srcSet={`${image.replace(/\.webp$/, "-480.webp")} 480w, ${image.replace(/\.webp$/, "-800.webp")} 800w, ${image} 1280w`}
+                      srcSet={servicePhotoSrcSet(image)}
                       sizes="(max-width: 580px) 92vw, (max-width: 940px) 46vw, 30vw"
                     />
                     <Image src={image} alt={alt} width={1280} height={720} unoptimized />

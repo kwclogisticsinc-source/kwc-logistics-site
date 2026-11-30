@@ -1,4 +1,4 @@
-import { commercialServicePhotos, commercialServices } from "@/lib/commercial-services";
+import { commercialServicePhotos, commercialServices, servicePhotoSrcSet } from "@/lib/commercial-services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -165,7 +165,10 @@ export default async function ServicePage({
             <Link className="btn secondary" href="/regular-deliveries#quote">Discuss Regular Deliveries</Link>
           </div>
           <figure className={slug === "tailgate-delivery" ? "july-service-image local-delivery kwc-storefront-delivery" : "july-service-image local-delivery"}>
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 100vw, 760px" />
+            <picture>
+              <source srcSet={servicePhotoSrcSet(photo.src)} sizes="(max-width: 840px) 90vw, 760px" />
+              <Image src={photo.src} alt={photo.alt} fill unoptimized />
+            </picture>
           </figure>
           <div className="article-copy">
             <h2>What to Include in Your Request</h2>

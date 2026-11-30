@@ -2045,7 +2045,8 @@ ul.freight-grid {
 }
 
 .local-truck > img,
-.local-delivery > img {
+.local-delivery > img,
+.local-delivery > picture > img {
   object-fit: cover;
 }
 
