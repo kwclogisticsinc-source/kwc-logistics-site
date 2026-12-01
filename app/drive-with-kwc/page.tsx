@@ -47,7 +47,10 @@ export default async function DriveWithKwc({ searchParams }: {
             <Link className="text-link" href="?role=carrier-partner#request">Introduce Your Carrier Business</Link>
           </article>
         </div>
-        <Image className="kwc-context-photo" src="/images/kwc-driver-pretrip.webp" alt="Driver checking the front tire of a parked KWC straight truck" width={1280} height={853} sizes="(max-width: 760px) 100vw, 47vw" />
+        <picture>
+          <source srcSet="/images/kwc-driver-pretrip-480.webp 480w, /images/kwc-driver-pretrip-800.webp 800w, /images/kwc-driver-pretrip.webp 1280w" sizes="(max-width: 760px) 90vw, 47vw" />
+          <Image className="kwc-context-photo" src="/images/kwc-driver-pretrip.webp" alt="Driver checking the front tire of a parked KWC straight truck" width={1280} height={853} unoptimized />
+        </picture>
       </section>
       <section className="wrap contact-layout">
         <aside className="contact-aside">

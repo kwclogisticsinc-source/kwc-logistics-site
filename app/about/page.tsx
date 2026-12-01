@@ -53,7 +53,10 @@ export default function About() {
           <p>We handle company-operated shipments in Ontario and work with qualified carrier partners to arrange freight elsewhere in Canada. Share your supplier locations, delivery stops and expected volume so we can review options for your business.</p>
         </section>
         <section className="article-copy story-copy kwc-coverage-photo-band" id="safety" aria-labelledby="about-safety">
-          <Image src="/images/kwc-truck-maintenance.webp" alt="A mechanic inspecting a straight truck" width={1280} height={853} sizes="(max-width: 800px) 92vw, 46vw" />
+          <picture>
+            <source srcSet="/images/kwc-truck-maintenance-480.webp 480w, /images/kwc-truck-maintenance-800.webp 800w, /images/kwc-truck-maintenance.webp 1400w" sizes="(max-width: 800px) 92vw, 46vw" />
+            <Image src="/images/kwc-truck-maintenance.webp" alt="A mechanic inspecting a straight truck" width={1400} height={788} unoptimized />
+          </picture>
           <div>
             <h2 id="about-safety">How We Approach Safety</h2>
             <p>Our drivers are trained, and our company-operated vehicles are checked before each trip. Our in-house mechanic maintains the fleet and helps resolve issues found during pre-trip checks.</p>
