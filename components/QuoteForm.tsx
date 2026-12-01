@@ -105,6 +105,12 @@ export function QuoteForm({
     setMessage("");
     setTimeout(() => document.getElementById("quote-step-heading")?.focus(), 0);
   }
+  function editStep(target: number) {
+    captureCurrent();
+    setStep(target);
+    setMessage("");
+    setTimeout(() => document.getElementById("quote-step-heading")?.focus(), 0);
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy.current) return;
@@ -269,7 +275,11 @@ export function QuoteForm({
                   <span>{values[name]}</span>
                 </div>
               ))}
-              <p>Use Back to review or change your details.</p>
+              <div className="button-row">
+                <button type="button" className="btn secondary small" disabled={submitting} onClick={() => editStep(0)}>Edit Route</button>
+                <button type="button" className="btn secondary small" disabled={submitting} onClick={() => editStep(1)}>Edit Shipment</button>
+                <button type="button" className="btn secondary small" disabled={submitting} onClick={() => editStep(2)}>Edit Timing</button>
+              </div>
             </div>
           )}
           <div className="field-grid">
@@ -378,16 +388,7 @@ export function QuoteForm({
                 className="btn secondary"
                 disabled={submitting}
                 type="button"
-                onClick={() => {
-                  captureCurrent();
-                  setStep(step - 1);
-                  setMessage("");
-                  setTimeout(
-                    () =>
-                      document.getElementById("quote-step-heading")?.focus(),
-                    0,
-                  );
-                }}
+                onClick={() => editStep(step - 1)}
               >
                 ← Back
               </button>

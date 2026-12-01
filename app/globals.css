@@ -1197,6 +1197,15 @@ img {
   gap: 20px;
   padding: 6px 0;
 }
+.review-box .button-row {
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.review-box .button-row button {
+  min-height: 44px;
+}
+
 .review-box strong {
   font-weight: 600;
 }
