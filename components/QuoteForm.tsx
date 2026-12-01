@@ -41,6 +41,7 @@ export function QuoteForm({
   const formRef = useRef<HTMLFormElement>(null);
   const groups = fieldsFor(kind);
   const group = groups[step];
+  const groupFieldNames = new Set(groups.flatMap(({ fields }) => fields.map(({ name }) => name)));
   const submitting = status === "submitting";
   useEffect(() => {
     if (window.location.hash.startsWith("#quote&")) {
@@ -252,9 +253,22 @@ export function QuoteForm({
                 <span>{values["Delivery Location"]}</span>
               </div>
               <div>
-                <strong>Requested date</strong>
+                <strong>{kind === "regular" ? "Preferred Start Date" : "Requested Pickup Date"}</strong>
                 <span>{values["Preferred Date"]}</span>
               </div>
+              {([
+                ["Freight Service", "Freight Service"],
+                ["Freight Type", "What You’re Shipping"],
+                ["Item Count", kind === "courier" ? "Packages" : "Pallets or Pieces"],
+                ["Approximate Volume", "Approximate Volume"],
+                ["Frequency", "Frequency"],
+                ["Delivery Date", "Required Delivery Date"],
+              ] as const).map(([name, label]) => values[name] && groupFieldNames.has(name) && (
+                <div key={name}>
+                  <strong>{label}</strong>
+                  <span>{values[name]}</span>
+                </div>
+              ))}
               <p>Use Back to review or change your details.</p>
             </div>
           )}
