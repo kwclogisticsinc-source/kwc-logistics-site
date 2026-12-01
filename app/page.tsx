@@ -125,7 +125,10 @@ export default function Home() {
 
       <section className="wrap kwc-editorial">
         <div className="kwc-editorial-photo kwc-dock-photo">
-          <Image src="/images/kwc-raised-loading-dock.webp" alt="KWC straight truck backed into a raised loading dock with its cab facing the yard" fill sizes="(max-width: 760px) 100vw, 46vw" />
+          <picture>
+            <source srcSet="/images/kwc-raised-loading-dock-480.webp 480w, /images/kwc-raised-loading-dock-800.webp 800w, /images/kwc-raised-loading-dock.webp 1280w" sizes="(max-width: 760px) 90vw, 46vw" />
+            <Image src="/images/kwc-raised-loading-dock.webp" alt="KWC straight truck backed into a raised loading dock with its cab facing the yard" fill unoptimized />
+          </picture>
         </div>
         <div className="kwc-editorial-copy">
           <h2>Regular Routes Built Around Your Business.</h2>
@@ -184,7 +187,10 @@ export default function Home() {
             <Link className="text-link" href="/safety">Read Our Safety Standards</Link>
           </div>
           <div className="kwc-editorial-photo">
-            <Image src="/images/kwc-truck-maintenance.webp" alt="A mechanic working on a straight truck" fill sizes="(max-width: 760px) 100vw, 46vw" />
+            <picture>
+              <source srcSet="/images/kwc-truck-maintenance-480.webp 480w, /images/kwc-truck-maintenance-800.webp 800w, /images/kwc-truck-maintenance.webp 1400w" sizes="(max-width: 760px) 90vw, 46vw" />
+              <Image src="/images/kwc-truck-maintenance.webp" alt="A mechanic working on a straight truck" fill unoptimized />
+            </picture>
           </div>
         </div>
       </section>

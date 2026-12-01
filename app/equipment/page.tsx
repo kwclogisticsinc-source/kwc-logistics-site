@@ -19,7 +19,7 @@ export default function EquipmentPage() {
         <div className="project-equipment-grid">
           <div className="local-delivery">
             <picture>
-              <source srcSet="/images/kwc-straight-trucks-dock-640.webp 640w, /images/kwc-straight-trucks-dock-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 55vw" />
+              <source srcSet="/images/kwc-straight-trucks-dock-640.webp 640w, /images/kwc-straight-trucks-dock-960.webp 960w, /images/kwc-straight-trucks-dock-1400.webp 1400w" sizes="(max-width: 720px) 100vw, 55vw" />
               <Image src="/images/kwc-straight-trucks-dock-1400.webp" alt="Straight trucks at loading docks" fill unoptimized />
             </picture>
           </div>
