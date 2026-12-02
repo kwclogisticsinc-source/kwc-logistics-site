@@ -28,6 +28,7 @@ export function QuoteForm({
 }) {
   const [kind, setKind] = useState<QuoteKind>(initialKind);
   const [step, setStep] = useState(0);
+  const [returnToReview, setReturnToReview] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({
     "Pickup Location": pickup,
     "Delivery Location": destination,
@@ -98,22 +99,32 @@ export function QuoteForm({
   }
   function next() {
     const validation = validateQuote(data());
-    const names = new Set(group.fields.map((f) => f.name));
+    const reviewStep = groups.length - 1;
+    const invalidEarlierStep = returnToReview
+      ? groups.slice(0, reviewStep).findIndex(({ fields }) =>
+          fields.some(({ name }) => validation.errors[name]),
+        )
+      : -1;
+    const targetStep = invalidEarlierStep < 0 ? step : invalidEarlierStep;
+    const names = new Set(groups[targetStep].fields.map(({ name }) => name));
     const current = Object.fromEntries(
       Object.entries(validation.errors).filter(([name]) => names.has(name)),
     );
     setErrors(current);
     if (Object.keys(current).length) {
-      focusError(current);
+      setStep(targetStep);
+      focusError(current, targetStep);
       return;
     }
-    setStep(step + 1);
+    setStep(returnToReview ? reviewStep : step + 1);
+    setReturnToReview(false);
     setMessage("");
     setTimeout(() => document.getElementById("quote-step-heading")?.focus(), 0);
   }
   function editStep(target: number) {
     captureCurrent();
     setStep(target);
+    if (step === groups.length - 1) setReturnToReview(true);
     setMessage("");
     setTimeout(() => document.getElementById("quote-step-heading")?.focus(), 0);
   }
@@ -203,6 +214,7 @@ export function QuoteForm({
               captureCurrent();
               setKind(item.id);
               setStep(0);
+              setReturnToReview(false);
               setErrors({});
               setStatus("idle");
               setMessage("");
@@ -407,7 +419,7 @@ export function QuoteForm({
               {submitting
                 ? "Sending request…"
                 : step < 3
-                  ? "Continue"
+                  ? (returnToReview ? "Return to Review" : "Continue")
                   : "Request a Quote"}
               <Icon name="arrow" size={18} />
             </button>
