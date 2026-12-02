@@ -262,6 +262,11 @@ export function QuoteForm({
           {kind === "courier" && step === 1 && (
             <p className="size-guidance">{courierConfig.sizeGuidance}</p>
           )}
+          {step === 1 && (kind === "freight" || kind === "logistics") && values["Freight Service"] === "Large or bulky freight" && (
+            <p className="size-guidance">
+              For bulky items, include the packaged length, width and height and the weight of the heaviest piece. Under extra handling, note stairs, tight turns or narrow doorways at either stop and where the receiver can accept the freight.
+            </p>
+          )}
           {step === 3 && (
             <div className="review-box">
               <div>
