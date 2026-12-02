@@ -285,6 +285,9 @@ export function QuoteForm({
               {([
                 ["Freight Service", "Freight Service"],
                 ["Freight Type", "What You’re Shipping"],
+                ["Liftgate", "Liftgate Needed"],
+                ["Temperature Service", "Temperature Control"],
+                ["Temperature", "Required Temperature Range"],
                 ["Item Count", kind === "courier" ? "Packages" : "Pallets or Pieces"],
                 ["Approximate Volume", "Approximate Volume"],
                 ["Frequency", "Frequency"],
