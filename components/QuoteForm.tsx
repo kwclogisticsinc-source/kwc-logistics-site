@@ -39,6 +39,7 @@ export function QuoteForm({
   const [message, setMessage] = useState("");
   const busy = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const pendingErrorFocus = useRef<string | null>(null);
   const groups = fieldsFor(kind);
   const group = groups[step];
   const groupFieldNames = new Set(groups.flatMap(({ fields }) => fields.map(({ name }) => name)));
@@ -64,6 +65,11 @@ export function QuoteForm({
       formRef.current?.querySelector<HTMLElement>("[data-quote-result]")?.focus();
     }
   }, [status]);
+  useEffect(() => {
+    if (!pendingErrorFocus.current) return;
+    document.getElementById(idFor(pendingErrorFocus.current))?.focus();
+    pendingErrorFocus.current = null;
+  }, [step, errors]);
   function captureCurrent() {
     const current = new FormData(formRef.current!);
     const captured: Record<string, string> = {};
@@ -86,9 +92,9 @@ export function QuoteForm({
     );
     return result;
   }
-  function focusError(found: Record<string, string>) {
-    const first = Object.keys(found)[0];
-    setTimeout(() => document.getElementById(idFor(first))?.focus(), 0);
+  function focusError(found: Record<string, string>, targetStep = step) {
+    const first = groups[targetStep].fields.find(({ name }) => found[name]);
+    pendingErrorFocus.current = first?.name ?? null;
   }
   function next() {
     const validation = validateQuote(data());
@@ -126,7 +132,7 @@ export function QuoteForm({
         g.fields.some((f) => validation.errors[f.name]),
       );
       setStep(Math.max(0, errorStep));
-      focusError(validation.errors);
+      focusError(validation.errors, Math.max(0, errorStep));
       return;
     }
     busy.current = true;
@@ -155,8 +161,10 @@ export function QuoteForm({
           const errorStep = groups.findIndex((g) =>
             g.fields.some((f) => result.errors[f.name]),
           );
-          if (errorStep >= 0) setStep(errorStep);
-          focusError(result.errors);
+          if (errorStep >= 0) {
+            setStep(errorStep);
+            focusError(result.errors, errorStep);
+          }
         }
       }
     } catch {
