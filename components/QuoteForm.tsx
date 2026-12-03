@@ -230,6 +230,10 @@ export function QuoteForm({
           <p className="form-status success" role="status">
             {message}
           </p>
+          <p className="kwc-quote-email">
+            Need to follow up? Call <a className="text-link" href={contact.phoneHref}>{contact.phone}</a> or email{" "}
+            <a className="text-link" href={`mailto:${contact.email}`}>{contact.email}</a> with your request reference.
+          </p>
           <button
             type="button"
             className="btn secondary"
