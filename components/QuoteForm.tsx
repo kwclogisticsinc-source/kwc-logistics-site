@@ -447,6 +447,13 @@ export function QuoteForm({
               {message}
             </p>
           )}
+          {message && status === "error" && Object.keys(errors).length === 0 && (
+            <p className="kwc-quote-email">
+              To check whether dispatch received your request, call{" "}
+              <a className="text-link" href={contact.phoneHref}>{contact.phone}</a> or email{" "}
+              <a className="text-link" href={`mailto:${contact.email}`}>{contact.email}</a> before sending it again.
+            </p>
+          )}
           <p className="privacy-note">
             We use your details to review and respond to this request. Please do
             not include sensitive documents.{" "}
