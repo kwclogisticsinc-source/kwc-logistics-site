@@ -159,7 +159,7 @@ export function QuoteForm({
       if (response.ok && result.success === true) {
         setStatus("success");
         setMessage(
-          `KWC will review your request and contact you to confirm availability, service and pricing. Your shipment is booked once you approve the quote.${typeof result.reference === "string" ? ` Request reference: ${result.reference}` : ""}`,
+          `KWC will review your request and contact you about availability, service and pricing. Booking is confirmed separately. Keep your request reference for any follow-up.${typeof result.reference === "string" ? ` Request reference: ${result.reference}` : ""}`,
         );
       } else {
         setStatus("error");
@@ -226,7 +226,7 @@ export function QuoteForm({
       </div>}
       {status === "success" ? (
         <>
-          <h2 tabIndex={-1} data-quote-result>Thank You. We’ve Got Your Request.</h2>
+          <h2 tabIndex={-1} data-quote-result>Quote Request Received</h2>
           <p className="form-status success" role="status">
             {message}
           </p>
